@@ -149,7 +149,7 @@ docker compose exec db psql -U postgres -d postgres -c "SELECT snapshot, count(*
 - [docs/training/results.json](docs/training/results.json) — параметры моделей, метрики по каждому разбиению, сравнение порогов и возрастных групп.
 - [docs/training/errors.csv](docs/training/errors.csv) и [docs/training/calibration.csv](docs/training/calibration.csv) — характеристики ошибочных прогнозов и сравнение расчётного риска с фактической частотой просрочек.
 - [Статистика](docs/eda/stats.csv), [корреляционная матрица](docs/eda/correlation_matrix.png), [распределение классов](docs/eda/class_distribution.png) и [просрочки относительно возраста](docs/eda/age_distribution.png).
-- [notebooks/](notebooks/) — четыре ноутбука для изучения данных и результатов эксперимента.
+- [notebooks/](notebooks/) — четыре файла для изучения данных и результатов эксперимента.
 
 ## Тестирование и мониторинг
 
