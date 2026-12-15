@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14",
+  "sha256": "45aa64cc216df5da2b3bac5b37803557ed344b67a4b23864ee5b9674088e5c8d",
+  "features": [
+    "util",
+    "d30",
+    "debt",
+    "income",
+    "lines",
+    "d90",
+    "estate",
+    "d60",
+    "deps",
+    "missing_income",
+    "late_total",
+    "unsecured"
+  ],
+  "threshold": 0.15,
+  "rows": 119746
+}
