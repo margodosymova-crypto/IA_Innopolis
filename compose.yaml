@@ -1,0 +1,47 @@
+x-base: &base
+  image: banking-local:1
+  build: .
+  environment:
+    DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-local_demo}@db:5432/postgres
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 120s # Льготный период для первоначальной инициализации БД
+  api:
+    <<: *base
+    ports: ["127.0.0.1:8088:8088"]
+    volumes: 
+      - ./models:/app/models:ro
+      - ./docs:/app/docs
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8088/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  pipeline:
+    <<: *base
+    profiles: [jobs]
+    volumes: ["./data:/app/data","./models:/app/models","./docs:/app/docs"]
+    command: sh -c 'python -m src.etl_pipeline && python -m src.train'
+  tests:
+    <<: *base
+    volumes:
+      - ./tests:/app/tests:ro
+      - ./models:/app/models:ro
+      - ./docs:/app/docs
+    profiles: [jobs]
+    command: python -m pytest --cov=src --cov=api --cov-fail-under=61
+volumes:
+  pgdata:

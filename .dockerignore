@@ -1,0 +1,9 @@
+.git
+.env
+data/raw
+data/processed
+__pycache__
+.coverage
+.pytest_cache
+.venv
+.vscode

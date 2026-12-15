@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.coverage
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+catboost_info/
+.vscode
+.venv
