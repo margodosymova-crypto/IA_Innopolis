@@ -1,0 +1,23 @@
+Код завершения pytest: 0
+passed: 13
+failed: 0
+error: 0
+skipped: 0
+xfailed: 0
+xpassed: 0
+
+Покрытие кода
+Name                  Stmts   Miss   Cover
+------------------------------------------
+api/__init__.py           0      0 100.00%
+api/main.py              59      1  98.31%
+src/__init__.py           0      0 100.00%
+src/benchmark.py         20     20   0.00%
+src/etl_pipeline.py      48     12  75.00%
+src/fairness.py          18      7  61.11%
+src/model_plots.py       49      0 100.00%
+src/monitor.py           12      3  75.00%
+src/plots.py             60      0 100.00%
+src/train.py             76      4  94.74%
+------------------------------------------
+TOTAL                   342     47  86.26%
